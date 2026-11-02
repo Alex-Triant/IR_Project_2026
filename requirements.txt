@@ -1,0 +1,11 @@
+elasticsearch
+rank_bm25
+scikit-learn
+gowpy
+sentence-transformers
+beir
+ollama
+streamlit
+gradio
+numpy
+pandas
