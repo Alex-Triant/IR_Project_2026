@@ -151,7 +151,7 @@ class RAGSystem:
 
         prompt = (
             "You are an expert medical assistant specializing in Cystic Fibrosis (CF).\n"
-            "Answer the user's question accurately and concisely in English (or in Greek if asked in Greek), "
+            "Answer the user's question accurately and concisely in English, "
             "using ONLY the provided medical documents below.\n"
             "Always cite the Document IDs (e.g., [Doc ID: 533]) that support your answer.\n"
             "If the provided documents do not contain enough information to fully answer the question, "

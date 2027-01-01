@@ -77,7 +77,7 @@ def main():
         selected_ground_truth = set(chosen_q["relevant_docs"].keys())
     else:
         user_query = st.text_area(
-            "Γράψτε την ερώτησή σας (στα Αγγλικά ή Ελληνικά):",
+            "Γράψτε την ερώτησή σας στα Αγγλικά(η συλλογή Cystic Fibrosis είναι αγγλόφωνη):",
             placeholder="π.χ. What is the role of Pseudomonas aeruginosa in cystic fibrosis patients?",
             height=80
         )
@@ -85,6 +85,9 @@ def main():
     if st.button("Ανάκτηση & Παραγωγή Απάντησης (RAG)", type="primary"):
         if not user_query.strip():
             st.warning("Παρακαλώ εισάγετε ένα ερώτημα.")
+            return
+        if any("\u0370" <= ch <= "\u03ff" or "\u1f00" <= ch <= "\u1fff" for ch in user_query):
+            st.warning("Παρακαλώ εισάγετε το ερώτημα στα Αγγλικά, καθώς η συλλογή κειμένων και τα μοντέλα ανάκτησης είναι αγγλόφωνα.")
             return
 
         with st.spinner(f"Ανάκτηση από Elasticsearch ({retrieval_mode}) και σύνθεση απάντησης από το {DEFAULT_LLM_MODEL}..."):
